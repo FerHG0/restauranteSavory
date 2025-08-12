@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://10.10.36.55:3000/savory';
+const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
         
         // Variables globales
         let platillos = [];
@@ -7,11 +7,6 @@ const API_BASE_URL = 'http://10.10.36.55:3000/savory';
         // Función para cargar todos los platillos
         async function cargarPlatillos() {
     try {
-        // Verificar conexión antes de hacer fetch
-        if (!verificarConexion()) {
-            cargarDatosLocalStorage();
-            return;
-        }
 
         const response = await fetch(`${API_BASE_URL}/menu`);
         if (!response.ok) {
@@ -87,7 +82,7 @@ function cargarDatosLocalStorage() {
                     <span class="text-gray-600 ml-1 text-sm">4.${Math.floor(Math.random() * 4) + 5}</span>
                 </div>
                 <div class="h-20 mb-3 flex items-center justify-center">
-                    <img src="http://10.10.36.55:3000${platillo.imagenURL || '/api/placeholder/80/80'}" 
+                    <img src="https://oyster-app-ea4pe.ondigitalocean.app${platillo.imagenURL || '/api/placeholder/80/80'}" 
                          alt="${platillo.name}" 
                          class="w-20 h-20 object-cover rounded-lg">
                 </div>
@@ -115,7 +110,7 @@ function cargarDatosLocalStorage() {
 
             div.innerHTML = `
                 <div class="w-16 h-16 rounded-xl overflow-hidden mr-4">
-                    <img src="http://10.10.36.55:3000${platillo.imagenURL || '/api/placeholder/64/64'}" 
+                    <img src="https://oyster-app-ea4pe.ondigitalocean.app${platillo.imagenURL || '/api/placeholder/64/64'}" 
                          alt="${platillo.name}" 
                          class="w-full h-full object-cover">
                 </div>
@@ -138,7 +133,7 @@ function cargarDatosLocalStorage() {
             const modalPrice = document.getElementById('modalPrice');
 
             // Llenar información del modal
-            modalImage.src = `http://10.10.36.55:3000${platillo.imagenURL}` || '/api/placeholder/400/320';
+            modalImage.src = `https://oyster-app-ea4pe.ondigitalocean.app${platillo.imagenURL}` || '/api/placeholder/400/320';
             modalTitle.textContent = platillo.name;
             modalDescription.textContent = platillo.descripcion;
             const price = platillo.precios ? Number(platillo.precios).toFixed(2) : '0.00';

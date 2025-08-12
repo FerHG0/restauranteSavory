@@ -1,5 +1,5 @@
 // Configuración global
-const API_BASE_URL = 'http://10.10.36.55:3000/savory';
+const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
 let globalDishes = [];
 let dishToDelete = null;
 let dishToEdit = null;
@@ -94,7 +94,7 @@ async function loadDishes() {
             
             const img = clone.querySelector('img');
             if (platillo.imagenURL) {
-                img.src = `http://10.10.36.55:3000${platillo.imagenURL}`;
+                img.src = `https://oyster-app-ea4pe.ondigitalocean.app${platillo.imagenURL}`;
             } else {
                 img.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2NjYyIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHJ4PSIyIiByeT0iMiI+PC9yZWN0PjxjaXJjbGUgY3g9IjguNSIgY3k9IjguNSIgcj0iMi41Ij48L2NpcmNsZT48cGF0aCBkPSJNMjEgMTZMMTYgMTAgNSAyMSI+PC9wYXRoPjwvc3ZnPg==';
             }
@@ -165,7 +165,7 @@ function openEditModal(dish) {
     // Mostrar la imagen actual (si existe)
     const preview = document.getElementById('current-image-preview');
     if (dish.imagenURL) {
-      preview.style.backgroundImage = `url('http://10.10.36.55:3000${dish.imagenURL}')`;
+      preview.style.backgroundImage = `url('https://oyster-app-ea4pe.ondigitalocean.app${dish.imagenURL}')`;
       preview.innerHTML = '';
     } else {
       preview.style.backgroundImage = '';

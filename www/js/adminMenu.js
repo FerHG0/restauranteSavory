@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const API_BASE_URL = 'http://10.10.36.55:3000/savory';  
+    const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';  
     const DEBUG_MODE = true;
 
     // Funciones para el Slider (Sidebar)
