@@ -5,10 +5,12 @@
     <author>
         Sans Team
     </author>
+    
     <content src="index.html" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
     <platform name="android">
+    <icon src="./WWW/img/savory-logo.webp" />
     <preference name="Fullscreen" value="true" />
     <preference name="ImmersiveMode" value="true" />
 </platform>

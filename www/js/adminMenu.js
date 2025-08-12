@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Funciones del Modal para Agregar Platillo
     const addDishBtn = document.getElementById('add-dish-btn');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const cancelBtn = document.getElementById('cancel-btn');
@@ -36,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function openModal() {
         modal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden'); // Desactiva el scroll del body
+        document.body.classList.add('overflow-hidden');
     }
 
     function closeModal() {
@@ -48,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function() {
     closeModalBtn.addEventListener('click', closeModal);
     cancelBtn.addEventListener('click', closeModal);
 
-    // Funciones para manejar el formulario y las validaciones
     const form = document.getElementById('add-dish-form');
     const imageInput = document.getElementById('dish-image');
     const imagePreview = document.getElementById('image-preview');
@@ -58,14 +56,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const errorMessage = document.getElementById('error-message');
     const errorText = document.getElementById('error-text');
 
-    function debugLog(message, data = null) {
-        if (DEBUG_MODE) { 
-            console.log(`🔍 DEBUG: ${message}`);
-            if (data) console.log(data);
-        }
-    }
-
-    // Funciones de imagen
     function handleImagePreview(file) {
         if (file && file.type.startsWith('image/')) {
             const reader = new FileReader();
@@ -80,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    // Función para enviar el formulario
     async function handleFormSubmit(e) {
         e.preventDefault();
         setSubmitButtonState(true);

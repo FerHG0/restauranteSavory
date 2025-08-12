@@ -8,7 +8,7 @@ const loginBtn = document.getElementById('login-btn');
 const registerBtn = document.getElementById('register-btn');
 const bottomSheet = document.getElementById('bottom-sheet');
 const sheetContent = document.getElementById('sheet-content');
-const login = document.getElementById('iniciarSesionBtn');
+const login = document.getElementById('iniciarSesionBtn');  
 
 function openSheet(type) {
     if (type === 'login') {
@@ -65,7 +65,6 @@ function openSheet(type) {
 loginBtn.addEventListener('click', () => openSheet('login'));
 registerBtn.addEventListener('click', () => openSheet('register'));
 
-// Cerrar tocando fuera del bottom sheet
 document.addEventListener('click', (e) => {
     if (bottomSheet.classList.contains('show') && !bottomSheet.contains(e.target) && !e.target.classList.contains('action-btn')) {
         bottomSheet.classList.remove('show');
@@ -77,7 +76,6 @@ startBtn.addEventListener('click', () => {
     logoContainer.style.opacity = '0';
     content.style.opacity = '0';
     secondLogo.classList.add('animate__zoomIn')
-    // Después de la animación, mostrar la segunda pantalla
     setTimeout(() => {
         secondScreen.classList.add('show');
     }, 1000);

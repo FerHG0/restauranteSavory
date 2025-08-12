@@ -63,7 +63,6 @@
     <!-- Modal para cambiar dirección -->
     <div id="addressModal" class="hidden fixed shadow-2xl inset-0 bg-transparent bg-opacity-0 flex items-center justify-center z-50 modal-backdrop">
         <div class="bg-white rounded-xl p-6 max-w-md mx-4 w-full modal-content">
-            <!-- Header del modal -->
             <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-semibold text-gray-800 flex items-center">
                     <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
@@ -100,8 +99,6 @@
                         placeholder="Ej: Casa azul, edificio 3, apto 2B"
                     >
                 </div>
-
-                <!-- Botones -->
                 <div class="flex space-x-3">
                     <button 
                         type="button" 
@@ -172,9 +169,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                
-                <!-- Botones de navegación -->
+                </div>                
                 <div class="carousel-btn prev">
                     <i class="fas fa-chevron-left text-gray-700">
                         <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="40px" height="40px" viewBox="0 0 306 306" style="padding: 7px; enable-background:new 0 0 306 306;" xml:space="preserve"><g>
@@ -302,13 +297,10 @@
             }
 
             init() {
-                // Event listeners
                 this.locationClick.addEventListener('click', () => this.openModal());
                 this.closeModal.addEventListener('click', () => this.closeModalAction());
                 this.cancelBtn.addEventListener('click', () => this.closeModalAction());
-                this.addressForm.addEventListener('submit', (e) => this.saveAddress(e));
-                
-                // Cerrar modal al hacer clic fuera
+                this.addressForm.addEventListener('submit', (e) => this.saveAddress(e));                
                 this.modal.addEventListener('click', (e) => {
                     if (e.target === this.modal) {
                         this.closeModalAction();
@@ -326,13 +318,10 @@
             }
 
             openModal() {
-                // Cargar la dirección actual en el input
                 this.addressInput.value = this.locationText.textContent;
                 this.referencesInput.value = '';
                 
-                this.modal.classList.remove('hidden');
-                
-                // Focus en el input después de la animación
+                this.modal.classList.remove('hidden');                
                 setTimeout(() => {
                     this.addressInput.focus();
                     this.addressInput.select();
@@ -354,27 +343,22 @@
                     return;
                 }
 
-                // Construir dirección completa
                 let fullAddress = newAddress;
                 if (references) {
                     fullAddress += ` (${references})`;
                 }
 
-                // Actualizar la UI
                 this.locationText.textContent = this.truncateAddress(fullAddress);
                 this.currentAddress.textContent = fullAddress;
 
-                // Guardar en localStorage para persistencia
                 localStorage.setItem('deliveryAddress', fullAddress);
                 localStorage.setItem('deliveryReferences', references);
 
-                // Cerrar modal y mostrar confirmación
                 this.closeModalAction();
                 this.showToast();
             }
 
             truncateAddress(address) {
-                // Truncar para el header si es muy largo
                 return address.length > 30 ? address.substring(0, 27) + '...' : address;
             }
 
@@ -385,7 +369,6 @@
                 }, 3000);
             }
 
-            // Método para obtener la dirección actual (para usar en tu app)
             getCurrentAddress() {
                 return {
                     address: this.currentAddress.textContent,
@@ -394,15 +377,11 @@
             }
         }
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', () => {
-            const addressManager = new AddressManager();
-            
-            // Exponer globalmente para usar en otras partes de tu app
+            const addressManager = new AddressManager();            
             window.getDeliveryAddress = () => addressManager.getCurrentAddress();  
         });
 
-        // Ejemplo de cómo usar la dirección en tu app
         function processOrder() {
             const delivery = window.getDeliveryAddress();
             console.log(' Processing order to:', delivery.address);

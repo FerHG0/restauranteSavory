@@ -1,16 +1,13 @@
-// Configuración global
 const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
 let globalDishes = [];
 let dishToDelete = null;
 let dishToEdit = null;
 
-// Referencias a elementos DOM
 const dishesContainer = document.getElementById('dishes-container');
 const cardTemplate = document.getElementById('card-template').content;
 const deleteModal = document.getElementById('delete-modal');
 const editModal = document.getElementById('edit-modal');
 
-// Cargar platillos al iniciar
 document.addEventListener('DOMContentLoaded', () => {
     loadDishes();
     setupEventListeners();
@@ -46,7 +43,6 @@ function setupEventListeners() {
     });
 }
 
-// Manejar acciones en las tarjetas de platillos
 function handleDishActions(e) {
     const card = e.target.closest('.dish-card');
     if (!card) return;
@@ -66,7 +62,6 @@ function handleDishActions(e) {
     }
 }
 
-// Cargar platillos
 async function loadDishes() {
     showLoading(true);
     
@@ -74,11 +69,9 @@ async function loadDishes() {
         const res = await fetch(`${API_BASE_URL}/menu`);
         const data = await res.json();
         
-        // Guardar platillos globalmente
         globalDishes = data.platillos || [];
         window.globalDishes = globalDishes;
         
-        // Limpiar contenedor
         dishesContainer.innerHTML = '';
         
         if (!globalDishes || globalDishes.length === 0) {
@@ -86,7 +79,6 @@ async function loadDishes() {
             return;
         }
         
-        // Crear tarjetas para cada platillo
         globalDishes.forEach(platillo => {
             const clone = document.importNode(cardTemplate, true);
             const card = clone.querySelector('.dish-card');
@@ -141,10 +133,7 @@ async function deleteDish() {
         if (!response.ok) {
             throw new Error(`Error ${response.status}: ${await response.text()}`);
         }
-
-        closeDeleteModal();
-        
-        // Recargar los platillos
+        closeDeleteModal();        
         loadDishes();
         
     } catch (error) {
@@ -162,7 +151,6 @@ function openEditModal(dish) {
     document.getElementById('edit-description').value = dish.descripcion || '';
     document.getElementById('edit-price').value = dish.precios || 0;
 
-    // Mostrar la imagen actual (si existe)
     const preview = document.getElementById('current-image-preview');
     if (dish.imagenURL) {
       preview.style.backgroundImage = `url('https://oyster-app-ea4pe.ondigitalocean.app${dish.imagenURL}')`;
@@ -232,9 +220,6 @@ async function updateDish(e) {
     }
 }
 
-
-
-// Funciones auxiliares
 function showLoading(isLoading) {
     const loader = document.getElementById('global-loader');
     if (!loader) return;

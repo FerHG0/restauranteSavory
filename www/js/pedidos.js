@@ -1,17 +1,11 @@
         const totalSlides = 3;
-        let slideInterval;
-        
-        // Elementos del DOM
+        let slideInterval;        
         const carousel = document.getElementById('carousel');
         const prevBtn = document.querySelector('.carousel-btn.prev');
         const nextBtn = document.querySelector('.carousel-btn.next');
-        const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
-        
-        // Variables globales
+        const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';        
         let platillos = [];
         let currentSlide = 0;
-
-        // Función para cargar todos los platillos
         async function cargarPlatillos() {
     try {
 
@@ -29,12 +23,10 @@
         mostrarProductos();
     } catch (error) {
         console.error('Error:', error);
-        // Intentar cargar datos guardados
         cargarDatosLocalStorage();
     }
 }
 
-// 4. Función para cargar datos offline
 function cargarDatosLocalStorage() {
     const platillosGuardados = localStorage.getItem('platillos');
     if (platillosGuardados) {
@@ -51,7 +43,6 @@ function cargarDatosLocalStorage() {
             const featuredContainer = document.getElementById('featuredProducts');
             const popularContainer = document.getElementById('popularMenu');
             
-            // Limpiar contenedores
             featuredContainer.innerHTML = '';
             popularContainer.innerHTML = '';
 
@@ -60,14 +51,12 @@ function cargarDatosLocalStorage() {
                 return;
             }
 
-            // Productos destacados (primeros 4)
             const featured = platillos.slice(0, 4);
             featured.forEach(platillo => {
                 const card = crearCardDestacado(platillo);
                 featuredContainer.appendChild(card);
             });
 
-            // Menu popular (resto de productos)
             const popular = platillos.slice(4);
             popular.forEach(platillo => {
                 const item = crearItemPopular(platillo);
@@ -75,7 +64,6 @@ function cargarDatosLocalStorage() {
             });
         }
 
-        // Función para crear card de producto destacado
         function crearCardDestacado(platillo) {
             const div = document.createElement('div');
             div.className = 'bg-white rounded-xl p-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow';
@@ -108,7 +96,6 @@ function cargarDatosLocalStorage() {
             return div;
         }
 
-        // Función para crear item de menú popular
         function crearItemPopular(platillo) {
             const div = document.createElement('div');
             div.className = 'flex items-center bg-white rounded-xl p-3 shadow-sm cursor-pointer hover:shadow-md transition-shadow';
@@ -130,7 +117,6 @@ function cargarDatosLocalStorage() {
             return div;
         }
 
-        // Función para mostrar detalle del producto
         function mostrarDetalle(platillo) {
             const modal = document.getElementById('productModal');
             const modalContent = document.getElementById('modalContent');
@@ -139,7 +125,6 @@ function cargarDatosLocalStorage() {
             const modalDescription = document.getElementById('modalDescription');
             const modalPrice = document.getElementById('modalPrice');
 
-            // Llenar información del modal
             modalImage.src = `https://oyster-app-ea4pe.ondigitalocean.app${platillo.imagenURL}` || '/api/placeholder/400/320';
             modalTitle.textContent = platillo.name;
             modalDescription.textContent = platillo.descripcion;
@@ -147,17 +132,14 @@ function cargarDatosLocalStorage() {
             modalPrice.textContent = `${price}`;
             
 
-            // Mostrar modal
             modal.classList.remove('hidden');
             setTimeout(() => {
                 modalContent.classList.remove('translate-y-full');
             }, 10);
 
-            // Guardar platillo actual para el botón de agregar al carrito
             modal.dataset.currentProduct = JSON.stringify(platillo);
         }
 
-        // Función para cerrar modal
         function closeModal() {
             const modal = document.getElementById('productModal');
             const modalContent = document.getElementById('modalContent');
@@ -168,7 +150,6 @@ function cargarDatosLocalStorage() {
             }, 300);
         }
 
-        // Función para agregar al carrito
         function addToCart() {
             const modal = document.getElementById('productModal');
             const platillo = JSON.parse(modal.dataset.currentProduct || '{}');
@@ -177,19 +158,13 @@ function cargarDatosLocalStorage() {
         }
 
         function agregarAlCarrito(platilloId) {
-            // Aquí implementarías la lógica del carrito
-            console.log('Agregando al carrito:', platilloId);
-            
-            // Actualizar contador del carrito
+            console.log('Agregando al carrito:', platilloId);            
             const cartCount = document.getElementById('cartCount');
             const currentCount = parseInt(cartCount.textContent);
             cartCount.textContent = currentCount + 1;
-
-            // Mostrar feedback visual
             showToast('Producto agregado al carrito');
         }
 
-        // Función para mostrar toast
         function showToast(message) {
             const toast = document.createElement('div');
             toast.className = 'fixed top-4 left-4 right-4 bg-green-500 text-white p-3 rounded-lg z-50 transform -translate-y-full transition-transform';
@@ -208,7 +183,6 @@ function cargarDatosLocalStorage() {
             currentSlide = slideIndex;
             carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
             
-            // Actualizar indicadores
             for (let i = 0; i < totalSlides; i++) {
                 const indicator = document.getElementById(`indicator-${i}`);
                 if (i === currentSlide) {
@@ -221,7 +195,6 @@ function cargarDatosLocalStorage() {
             }
         }
 
-        // Función para el carrusel automático
         function startAutoSlide() {
             slideInterval = setInterval(() => {
                 const nextSlide = (currentSlide + 1) % totalSlides;
@@ -233,7 +206,6 @@ function cargarDatosLocalStorage() {
             clearInterval(slideInterval);
         }
         
-        // Event Listeners
         prevBtn.addEventListener('click', () => {
             stopAutoSlide();
             const prevSlide = (currentSlide - 1 + totalSlides) % totalSlides;
@@ -248,7 +220,6 @@ function cargarDatosLocalStorage() {
             startAutoSlide();
         });
         
-        // Agregar eventos a los indicadores
         for (let i = 0; i < totalSlides; i++) {
             const indicator = document.getElementById(`indicator-${i}`);
             indicator.addEventListener('click', () => {
@@ -260,12 +231,8 @@ function cargarDatosLocalStorage() {
 
         // Inicializar la aplicación
         document.addEventListener('DOMContentLoaded', function() {
-            cargarPlatillos();
-            
-            // Iniciar carrusel automático
+            cargarPlatillos();            
             setInterval(startAutoSlide, 10000);
-
-            // Cerrar modal al hacer click fuera
             document.getElementById('productModal').addEventListener('click', function(e) {
                 if (e.target === this) {
                     closeModal();
