@@ -1,4 +1,11 @@
-const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
+        const totalSlides = 3;
+        let slideInterval;
+        
+        // Elementos del DOM
+        const carousel = document.getElementById('carousel');
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+        const API_BASE_URL = 'https://oyster-app-ea4pe.ondigitalocean.app/savory';
         
         // Variables globales
         let platillos = [];
@@ -196,12 +203,9 @@ function cargarDatosLocalStorage() {
             }, 2000);
         }
 
-        // Función para el carrusel automático
-        function autoSlideCarousel() {
-            const carousel = document.getElementById('carousel');
-            const totalSlides = 2;
-            
-            currentSlide = (currentSlide + 1) % totalSlides;
+
+        function moveToSlide(slideIndex) {
+            currentSlide = slideIndex;
             carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
             
             // Actualizar indicadores
@@ -217,12 +221,49 @@ function cargarDatosLocalStorage() {
             }
         }
 
+        // Función para el carrusel automático
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                const nextSlide = (currentSlide + 1) % totalSlides;
+                moveToSlide(nextSlide);
+            }, 5000);
+        }
+
+         function stopAutoSlide() {
+            clearInterval(slideInterval);
+        }
+        
+        // Event Listeners
+        prevBtn.addEventListener('click', () => {
+            stopAutoSlide();
+            const prevSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            moveToSlide(prevSlide);
+            startAutoSlide();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            stopAutoSlide();
+            const nextSlide = (currentSlide + 1) % totalSlides;
+            moveToSlide(nextSlide);
+            startAutoSlide();
+        });
+        
+        // Agregar eventos a los indicadores
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.getElementById(`indicator-${i}`);
+            indicator.addEventListener('click', () => {
+                stopAutoSlide();
+                moveToSlide(i);
+                startAutoSlide();
+            });
+        }
+
         // Inicializar la aplicación
         document.addEventListener('DOMContentLoaded', function() {
             cargarPlatillos();
             
             // Iniciar carrusel automático
-            setInterval(autoSlideCarousel, 4000);
+            setInterval(startAutoSlide, 10000);
 
             // Cerrar modal al hacer click fuera
             document.getElementById('productModal').addEventListener('click', function(e) {

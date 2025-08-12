@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú</title>
+    <link rel="stylesheet" href="./css/menuCarrusel.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <style>
         :root {
@@ -12,48 +13,194 @@
             --primary-blue-light: #DBEAFE;
             --accent-blue: #1D4ED8;
         }
+
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease-out;
+        }
+        
+        .modal-content {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
 <!-- Header -->
     <div class="bg-white p-4 shadow-sm">
         <div class="flex items-center justify-between">
-            <div class="flex items-center">
+            <div class="flex items-center cursor-pointer" id="locationClick">
                 <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
-                <span class="text-gray-700 text-sm">Freedom way, Lekki phase</span>
+                <span id="locationText" class="text-gray-700 text-sm">Freedom way, Lekki phase</span>
             </div>
             <div class="flex items-center space-x-3">
                 <i class="fas fa-search text-gray-500"></i>
                 <div class="relative">
                     <i class="fas fa-shopping-cart text-gray-500"></i>
                     <span class="absolute -top-2 -right-2 rounded-full w-5 h-5 flex items-center justify-center" id="cartCount">
-                        <?xml version="1.0" ?><svg style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="_x32_3_x2C__Location_x2C__map_x2C__pin_x2C__mark_x2C__navigation"><g><path d="M256,32.7c85.36,0,154.53,69.2,154.53,154.53c0,64-114.82,220.49-154.53,292.07    c-38.07-68.7-154.53-231.83-154.53-292.07C101.47,101.9,170.67,32.7,256,32.7z M325.07,181.41c0-38.03-31.02-69.05-69.07-69.05    c-38.02,0-69.04,31.02-69.04,69.05c0,38.02,31.02,69.04,69.04,69.04C294.05,250.45,325.07,219.43,325.07,181.41z" style="fill:#3c53e7;"/><path d="M256,489.3c-0.001,0-0.001,0-0.002,0c-3.635-0.001-6.982-1.974-8.745-5.153c-10.098-18.222-25.631-42.934-43.617-71.547    C153.663,333.102,91.47,234.162,91.47,187.23C91.47,96.508,165.278,22.7,256,22.7s164.53,73.808,164.53,164.53    c0,49.378-58.682,141.696-110.456,223.147c-17.792,27.99-34.597,54.428-45.33,73.774C262.981,487.328,259.634,489.3,256,489.3z     M256,42.7c-79.694,0-144.53,64.836-144.53,144.53c0,41.168,63.056,141.481,109.098,214.726    c13.602,21.64,25.813,41.065,35.442,57.316c10.349-17.405,23.477-38.059,37.186-59.625    C338.493,328.386,400.53,230.79,400.53,187.23C400.53,107.536,335.694,42.7,256,42.7z"/><path d="M256,260.45c-43.583,0-79.04-35.457-79.04-79.04c0-43.588,35.457-79.05,79.04-79.05c43.599,0,79.07,35.462,79.07,79.05    C335.07,224.993,299.599,260.45,256,260.45z M256,122.36c-32.555,0-59.04,26.49-59.04,59.05c0,32.555,26.485,59.04,59.04,59.04    c32.571,0,59.07-26.485,59.07-59.04C315.07,148.85,288.571,122.36,256,122.36z"/></g></g><g id="Layer_1"/></svg>
+                        <?xml version="1.0" ?><svg style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="_x32_3_x2C__Location_x2C__map_x2C__pin_x2C__mark_x2C__navigation"><g><path d="M256,32.7c85.36,0,154.53,69.2,154.53,154.53c0,64-114.82,220.49-154.53,292.07    c-38.07-68.7-154.53-231.83-154.53-292.07C101.47,101.9,170.67,32.7,256,32.7z M325.07,181.41c0-38.03-31.02-69.05-69.07-69.05    c-38.02,0-69.04,31.02-69.04,69.05c0,38.02,31.02,69.04,69.04,69.04C294.05,250.45,325.07,219.43,325.07,181.41z" style="fill:#3c53e7;"/><path d="M256,489.3c-0.001,0-0.001,0-0.002,0c-3.635-0.001-6.982-1.974-8.745-5.153c-10.098-18.222-25.631-42.934-43.617-71.547C153.663,333.102,91.47,234.162,91.47,187.23C91.47,96.508,165.278,22.7,256,22.7s164.53,73.808,164.53,164.53c0,49.378-58.682,141.696-110.456,223.147c-17.792,27.99-34.597,54.428-45.33,73.774C262.981,487.328,259.634,489.3,256,489.3z M256,42.7c-79.694,0-144.53,64.836-144.53,144.53c0,41.168,63.056,141.481,109.098,214.726c13.602,21.64,25.813,41.065,35.442,57.316c10.349-17.405,23.477-38.059,37.186-59.625C338.493,328.386,400.53,230.79,400.53,187.23C400.53,107.536,335.694,42.7,256,42.7z"/><path d="M256,260.45c-43.583,0-79.04-35.457-79.04-79.04c0-43.588,35.457-79.05,79.04-79.05c43.599,0,79.07,35.462,79.07,79.05C335.07,224.993,299.599,260.45,256,260.45z M256,122.36c-32.555,0-59.04,26.49-59.04,59.05c0,32.555,26.485,59.04,59.04,59.04c32.571,0,59.07-26.485,59.07-59.04C315.07,148.85,288.571,122.36,256,122.36z"/></g></g><g id="Layer_1"/></svg>
                     </span>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Carrusel de Ofertas -->
-    <div class="p-4">
-        <div class="relative overflow-hidden rounded-xl">
-            <div class="flex transition-transform duration-500 ease-in-out" id="carousel">
-                <div class="min-w-full bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-2">Special Offer</h2>
-                    <h3 class="text-lg mb-1">for March</h3>
-                    <p class="text-sm mb-4 opacity-90">We are here with the best<br>deals and the best foodstuffs!</p>
-                    <button class="bg-white text-red-500 px-4 py-2 rounded-lg font-semibold text-sm">Buy Now</button>
-                </div>
-                <div class="min-w-full bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-xl">
-                    <h2 class="text-2xl font-bold mb-2">Weekend Deal</h2>
-                    <h3 class="text-lg mb-1">2x1 Burgers</h3>
-                    <p class="text-sm mb-4 opacity-90">¡Aprovecha nuestras<br>increíbles promociones!</p>
-                    <button class="bg-white text-green-500 px-4 py-2 rounded-lg font-semibold text-sm">Ver Más</button>
-                </div>
+
+    <!-- Modal para cambiar dirección -->
+    <div id="addressModal" class="hidden fixed shadow-2xl inset-0 bg-transparent bg-opacity-0 flex items-center justify-center z-50 modal-backdrop">
+        <div class="bg-white rounded-xl p-6 max-w-md mx-4 w-full modal-content">
+            <!-- Header del modal -->
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 flex items-center">
+                    <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                    Cambiar dirección
+                </h3>
+                <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
-            <!-- Indicadores del carrusel -->
-            <div class="flex justify-center mt-4 space-x-2">
-                <div class="w-2 h-2 rounded-full bg-blue-500" id="indicator-0"></div>
-                <div class="w-2 h-2 rounded-full bg-gray-300" id="indicator-1"></div>
+
+            <!-- Formulario -->
+            <form id="addressForm">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Dirección de entrega
+                    </label>
+                    <textarea 
+                        id="addressInput" 
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                        rows="3"
+                        placeholder="Ej: Calle 123, Colonia Centro, Ciudad de México, CP 12345"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Referencias adicionales (opcional)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="referencesInput"
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ej: Casa azul, edificio 3, apto 2B"
+                    >
+                </div>
+
+                <!-- Botones -->
+                <div class="flex space-x-3">
+                    <button 
+                        type="button" 
+                        id="cancelBtn"
+                        class="flex-1 py-2 px-4 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
+                    >
+                        Cancelar
+                    </button>
+                    <button 
+                        type="submit"
+                        class="flex-1 py-2 px-4 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                    >
+                        Guardar dirección
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg">
+        <i class="fas fa-check mr-2"></i>
+        <span>Dirección actualizada correctamente</span>
+    </div>
+    <!-- Carrusel de Ofertas -->
+    <div class="max-w-4xl w-full">
+        <div class="p-4">
+            <div class="relative overflow-hidden rounded-xl shadow-xl carousel-container">
+                <div class="flex transition-transform duration-500 ease-in-out" id="carousel">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full">
+                        <div class="slide-content">
+                            <div class="info-container bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-l-xl">
+                                <h2 class="text-2xl font-bold mb-2">Ofertas especiales</h2>
+                                <h3 class="text-lg mb-1">Por utilizar nuestra app</h3>
+                                <p class="text-sm mb-4 opacity-90">Nuestra mejor comida hasta la puerta de tu casa a menor costo</p>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Food Offer" class="rounded-r-xl">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 2 -->
+                    <div class="min-w-full">
+                        <div class="slide-content">
+                            <div class="info-container bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-l-xl">
+                                <h2 class="text-2xl font-bold mb-2">Menú de la semana</h2>
+                                <h3 class="text-lg mb-1">2x1 Burgers</h3>
+                                <p class="text-sm mb-4 opacity-90">¡Aprovecha nuestras increíbles promociones!</p>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&q=80&w=1398&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Burgers" class="rounded-r-xl">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Slide 3 (nuevo) -->
+                    <div class="min-w-full">
+                        <div class="slide-content">
+                            <div class="info-container bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-l-xl">
+                                <h2 class="text-2xl font-bold mb-2">Comida saludable</h2>
+                                <h3 class="text-lg mb-1">Comida vegana y vegetariana</h3>
+                                <p class="text-sm mb-4 opacity-90">Para nuestro público más saludable</p>
+                            </div>
+                            <div class="image-container">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=1480&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Salad" class="rounded-r-xl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botones de navegación -->
+                <div class="carousel-btn prev">
+                    <i class="fas fa-chevron-left text-gray-700">
+                        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="40px" height="40px" viewBox="0 0 306 306" style="padding: 7px; enable-background:new 0 0 306 306;" xml:space="preserve"><g>
+	                        <g id="chevron-left">
+		                    <polygon points="247.35,35.7 211.65,0 58.65,153 211.65,306 247.35,270.3 130.05,153 		"/>
+	                        </g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g>
+                        </svg>
+                    </i>
+                </div>
+                <div class="carousel-btn next">
+                    <i class="fas fa-chevron-right text-gray-700">
+                        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="40px" height="40px" viewBox="0 0 306 306" style="padding:7px; enable-background:new 0 0 306 306;" xml:space="preserve">
+                            <g>
+	                        <g id="keyboard-arrow-right">
+		                    <polygon points="58.65,267.75 175.95,153 58.65,35.7 94.35,0 247.35,153 94.35,306 		"/>
+	                        </g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g>
+                        </svg>
+                    </i>
+                </div>
+                
+                <!-- Indicadores del carrusel -->
+                <div class="flex justify-center mt-4 space-x-2 absolute bottom-4 left-0 right-0">
+                    <div class="w-3 h-3 rounded-full bg-blue-500 indicator" id="indicator-0"></div>
+                    <div class="w-3 h-3 rounded-full bg-gray-300 indicator" id="indicator-1"></div>
+                    <div class="w-3 h-3 rounded-full bg-gray-300 indicator" id="indicator-2"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -137,5 +284,130 @@
     </div>
     <script src="./js/pedidos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script>
+        class AddressManager {
+            constructor() {
+                this.modal = document.getElementById('addressModal');
+                this.locationClick = document.getElementById('locationClick');
+                this.locationText = document.getElementById('locationText');
+                this.currentAddress = document.getElementById('currentAddress');
+                this.addressInput = document.getElementById('addressInput');
+                this.referencesInput = document.getElementById('referencesInput');
+                this.addressForm = document.getElementById('addressForm');
+                this.closeModal = document.getElementById('closeModal');
+                this.cancelBtn = document.getElementById('cancelBtn');
+                this.toast = document.getElementById('toast');
+
+                this.init();
+            }
+
+            init() {
+                // Event listeners
+                this.locationClick.addEventListener('click', () => this.openModal());
+                this.closeModal.addEventListener('click', () => this.closeModalAction());
+                this.cancelBtn.addEventListener('click', () => this.closeModalAction());
+                this.addressForm.addEventListener('submit', (e) => this.saveAddress(e));
+                
+                // Cerrar modal al hacer clic fuera
+                this.modal.addEventListener('click', (e) => {
+                    if (e.target === this.modal) {
+                        this.closeModalAction();
+                    }
+                });
+
+                // Cerrar modal con Escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !this.modal.classList.contains('hidden')) {
+                        this.closeModalAction();
+                    }
+                });
+
+                console.log('📍 Address manager initialized');
+            }
+
+            openModal() {
+                // Cargar la dirección actual en el input
+                this.addressInput.value = this.locationText.textContent;
+                this.referencesInput.value = '';
+                
+                this.modal.classList.remove('hidden');
+                
+                // Focus en el input después de la animación
+                setTimeout(() => {
+                    this.addressInput.focus();
+                    this.addressInput.select();
+                }, 300);
+            }
+
+            closeModalAction() {
+                this.modal.classList.add('hidden');
+            }
+
+            saveAddress(e) {
+                e.preventDefault();
+                
+                const newAddress = this.addressInput.value.trim();
+                const references = this.referencesInput.value.trim();
+                
+                if (!newAddress) {
+                    this.addressInput.focus();
+                    return;
+                }
+
+                // Construir dirección completa
+                let fullAddress = newAddress;
+                if (references) {
+                    fullAddress += ` (${references})`;
+                }
+
+                // Actualizar la UI
+                this.locationText.textContent = this.truncateAddress(fullAddress);
+                this.currentAddress.textContent = fullAddress;
+
+                // Guardar en localStorage para persistencia
+                localStorage.setItem('deliveryAddress', fullAddress);
+                localStorage.setItem('deliveryReferences', references);
+
+                // Cerrar modal y mostrar confirmación
+                this.closeModalAction();
+                this.showToast();
+            }
+
+            truncateAddress(address) {
+                // Truncar para el header si es muy largo
+                return address.length > 30 ? address.substring(0, 27) + '...' : address;
+            }
+
+            showToast() {
+                this.toast.classList.remove('hidden');
+                setTimeout(() => {
+                    this.toast.classList.add('hidden');
+                }, 3000);
+            }
+
+            // Método para obtener la dirección actual (para usar en tu app)
+            getCurrentAddress() {
+                return {
+                    address: this.currentAddress.textContent,
+                    references: localStorage.getItem('deliveryReferences') || ''
+                };
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const addressManager = new AddressManager();
+            
+            // Exponer globalmente para usar en otras partes de tu app
+            window.getDeliveryAddress = () => addressManager.getCurrentAddress();  
+        });
+
+        // Ejemplo de cómo usar la dirección en tu app
+        function processOrder() {
+            const delivery = window.getDeliveryAddress();
+            console.log(' Processing order to:', delivery.address);
+            console.log(' References:', delivery.references);
+        }
+    </script>
 </body>
 </html>
