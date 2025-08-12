@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+        :root {
+            --primary-blue: #3B82F6;
+            --primary-blue-dark: #2563EB;
+            --primary-blue-light: #DBEAFE;
+            --accent-blue: #1D4ED8;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+    <div class="bg-white p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <i class="fas fa-map-marker-alt text-blue-500 mr-2"></i>
+                <span class="text-gray-700 text-sm">Freedom way, Lekki phase</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-search text-gray-500"></i>
+                <div class="relative">
+                    <i class="fas fa-shopping-cart text-gray-500"></i>
+                    <span class="absolute -top-2 -right-2 rounded-full w-5 h-5 flex items-center justify-center" id="cartCount">
+                        <?xml version="1.0" ?><svg style="enable-background:new 0 0 512 512;" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="_x32_3_x2C__Location_x2C__map_x2C__pin_x2C__mark_x2C__navigation"><g><path d="M256,32.7c85.36,0,154.53,69.2,154.53,154.53c0,64-114.82,220.49-154.53,292.07    c-38.07-68.7-154.53-231.83-154.53-292.07C101.47,101.9,170.67,32.7,256,32.7z M325.07,181.41c0-38.03-31.02-69.05-69.07-69.05    c-38.02,0-69.04,31.02-69.04,69.05c0,38.02,31.02,69.04,69.04,69.04C294.05,250.45,325.07,219.43,325.07,181.41z" style="fill:#3c53e7;"/><path d="M256,489.3c-0.001,0-0.001,0-0.002,0c-3.635-0.001-6.982-1.974-8.745-5.153c-10.098-18.222-25.631-42.934-43.617-71.547    C153.663,333.102,91.47,234.162,91.47,187.23C91.47,96.508,165.278,22.7,256,22.7s164.53,73.808,164.53,164.53    c0,49.378-58.682,141.696-110.456,223.147c-17.792,27.99-34.597,54.428-45.33,73.774C262.981,487.328,259.634,489.3,256,489.3z     M256,42.7c-79.694,0-144.53,64.836-144.53,144.53c0,41.168,63.056,141.481,109.098,214.726    c13.602,21.64,25.813,41.065,35.442,57.316c10.349-17.405,23.477-38.059,37.186-59.625    C338.493,328.386,400.53,230.79,400.53,187.23C400.53,107.536,335.694,42.7,256,42.7z"/><path d="M256,260.45c-43.583,0-79.04-35.457-79.04-79.04c0-43.588,35.457-79.05,79.04-79.05c43.599,0,79.07,35.462,79.07,79.05    C335.07,224.993,299.599,260.45,256,260.45z M256,122.36c-32.555,0-59.04,26.49-59.04,59.05c0,32.555,26.485,59.04,59.04,59.04    c32.571,0,59.07-26.485,59.07-59.04C315.07,148.85,288.571,122.36,256,122.36z"/></g></g><g id="Layer_1"/></svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Carrusel de Ofertas -->
+    <div class="p-4">
+        <div class="relative overflow-hidden rounded-xl">
+            <div class="flex transition-transform duration-500 ease-in-out" id="carousel">
+                <div class="min-w-full bg-gradient-to-r from-red-500 to-red-600 text-white p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-2">Special Offer</h2>
+                    <h3 class="text-lg mb-1">for March</h3>
+                    <p class="text-sm mb-4 opacity-90">We are here with the best<br>deals and the best foodstuffs!</p>
+                    <button class="bg-white text-red-500 px-4 py-2 rounded-lg font-semibold text-sm">Buy Now</button>
+                </div>
+                <div class="min-w-full bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold mb-2">Weekend Deal</h2>
+                    <h3 class="text-lg mb-1">2x1 Burgers</h3>
+                    <p class="text-sm mb-4 opacity-90">¡Aprovecha nuestras<br>increíbles promociones!</p>
+                    <button class="bg-white text-green-500 px-4 py-2 rounded-lg font-semibold text-sm">Ver Más</button>
+                </div>
+            </div>
+            <!-- Indicadores del carrusel -->
+            <div class="flex justify-center mt-4 space-x-2">
+                <div class="w-2 h-2 rounded-full bg-blue-500" id="indicator-0"></div>
+                <div class="w-2 h-2 rounded-full bg-gray-300" id="indicator-1"></div>
+            </div>
+        </div>
+    </div>
+
+       <!-- Featured Products Section -->
+    <div class="px-4 mb-6">
+        <div class="grid grid-cols-2 gap-4" id="featuredProducts">
+            <!-- Los productos destacados se cargarán aquí -->
+        </div>
+    </div>
+
+    <!-- Menu Popular Section -->
+    <div class="px-4 mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-gray-800">Popular Meal Menu</h3>
+            <button class="text-blue-500 text-sm font-semibold flex items-center">
+                See All <i class="fas fa-chevron-right ml-1"></i>
+            </button>
+        </div>
+        <div class="space-y-3" id="popularMenu">
+            <!-- Los productos populares se cargarán aquí -->
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200">
+        <div class="flex justify-around py-2">
+            <button class="flex flex-col items-center py-2 px-4">
+                <i class="fas fa-home text-blue-500 mb-1"></i>
+                <span class="text-xs text-blue-500">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-4">
+                <i class="fas fa-utensils text-gray-400 mb-1"></i>
+                <span class="text-xs text-gray-400">Menu</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-4">
+                <div class="relative">
+                    <i class="fas fa-shopping-cart text-gray-400 mb-1"></i>
+                    <span class="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">2</span>
+                </div>
+                <span class="text-xs text-gray-400">Cart</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-4">
+                <i class="fas fa-user text-gray-400 mb-1"></i>
+                <span class="text-xs text-gray-400">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Sheet para detalles del producto -->
+    <div id="productModal" class="fixed inset-0 bg-transparent bg-opacity-50 z-50 hidden">
+        <div class="absolute inset-x-0 bottom-0 bg-white rounded-t-3xl transform translate-y-full transition-transform duration-300" id="modalContent">
+            <!-- Back button -->
+            <div class="absolute top-4 left-4 z-10">
+                <button onclick="closeModal()" class="w-10 h-10 bg-white bg-opacity-80 rounded-full flex items-center justify-center">
+                    <img src="./img/1487086345-cross_81577.svg" class="fas fa-arrow-left text-gray-700">
+                </button>
+            </div>
+            
+            <!-- Product Image -->
+            <div class="h-80 bg-gradient-to-b from-pink-200 to-pink-300 rounded-t-3xl relative overflow-hidden">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Product Details -->
+            <div class="p-6 pb-32">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">Popular</span>
+                </div>
+
+                <h2 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-2"></h2>
+
+                <p id="modalDescription" class="text-gray-600 mb-6 leading-relaxed"></p>
+
+                <!-- Add to Cart Button -->
+                <button onclick="addToCart()" class="w-full bg-blue-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-600 transition-colors">
+                    Pedir por $<span id="modalPrice">15</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="./js/pedidos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
